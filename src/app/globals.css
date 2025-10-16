@@ -1,26 +1,192 @@
 @import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  /* Apple-inspired Pharma Color Palette */
+  --background: #F5F5F7;
+  --surface: #FFFFFF;
+  --foreground: #1D1D1F;
+  --foreground-secondary: #6E6E73;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* Primary - Professional Blue (Pharma Trust) */
+  --primary: #0071E3;
+  --primary-hover: #0077ED;
+  --primary-light: #E8F4FD;
+
+  /* Accent - Medical Teal */
+  --accent: #00C7BE;
+  --accent-hover: #00D4CB;
+  --accent-light: #E0F7F6;
+
+  /* Success - Healthcare Green */
+  --success: #34C759;
+  --success-light: #E8F7EC;
+
+  /* Warning - Alert Amber */
+  --warning: #FF9500;
+  --warning-light: #FFF4E5;
+
+  /* Error - Critical Red */
+  --error: #FF3B30;
+  --error-light: #FFE5E5;
+
+  /* Borders & Dividers */
+  --border: #D2D2D7;
+  --border-light: #E8E8ED;
+
+  /* Shadows - Subtle Depth */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.16);
+
+  /* Glass Effect */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.18);
+
+  /* Typography */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+
+  --color-primary-*: initial;
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+
+  --color-accent-*: initial;
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-light: var(--accent-light);
+
+  --color-success-*: initial;
+  --color-success: var(--success);
+  --color-success-light: var(--success-light);
+
+  --color-warning-*: initial;
+  --color-warning: var(--warning);
+  --color-warning-light: var(--warning-light);
+
+  --color-error-*: initial;
+  --color-error: var(--error);
+  --color-error-light: var(--error-light);
+
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Rounded corners - Apple style */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #000000;
+    --surface: #1C1C1E;
+    --foreground: #F5F5F7;
+    --foreground-secondary: #98989D;
+
+    --primary: #0A84FF;
+    --primary-hover: #409CFF;
+    --primary-light: #1A2332;
+
+    --accent: #00D4CB;
+    --accent-hover: #32E0D9;
+    --accent-light: #002A28;
+
+    --success: #30D158;
+    --success-light: #1A2B1F;
+
+    --warning: #FF9F0A;
+    --warning-light: #2B2317;
+
+    --error: #FF453A;
+    --error-light: #2B1A19;
+
+    --border: #38383A;
+    --border-light: #2C2C2E;
+
+    --glass-bg: rgba(28, 28, 30, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.08);
   }
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Custom Scrollbar - Apple Style */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--foreground-secondary);
+}
+
+/* Glass morphism utility */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+}
+
+/* Smooth animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
 }
