@@ -3,7 +3,6 @@
 import StatCard from '@/components/ui/StatCard';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
-import Badge from '@/components/ui/Badge';
 import {
   BarChart3,
   Download,
@@ -16,8 +15,6 @@ import {
 import {
   BarChart,
   Bar,
-  LineChart,
-  Line,
   AreaChart,
   Area,
   XAxis,

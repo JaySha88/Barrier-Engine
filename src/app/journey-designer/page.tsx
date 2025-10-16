@@ -113,7 +113,7 @@ const initialEdges: Edge[] = [
 ];
 
 export default function JourneyDesignerPage() {
-  const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
+  const [nodes, , onNodesChange] = useNodesState(initialNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
 
   const onConnect = useCallback(
@@ -236,15 +236,7 @@ export default function JourneyDesignerPage() {
                 style={{ background: 'var(--background)' }}
               >
                 <Background color="var(--border)" gap={16} />
-                <Controls
-                  style={{
-                    button: {
-                      background: 'var(--surface)',
-                      borderColor: 'var(--border)',
-                      color: 'var(--foreground)',
-                    },
-                  }}
-                />
+                <Controls />
                 <MiniMap
                   nodeColor={(node) => {
                     if (node.type === 'input') return 'var(--primary)';
